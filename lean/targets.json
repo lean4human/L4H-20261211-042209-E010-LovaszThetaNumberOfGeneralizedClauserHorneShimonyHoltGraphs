@@ -32,9 +32,9 @@
         ],
         "locator": "Page 18, the caption of Table 5 and the Lovász theta column in the general dimension row. The graph is defined in Section 3.2, pages 15–17. The theta convention is given in Section 2.2, pages 8–9.",
         "path": "README.md",
-        "prior_credit": "Howard, Brennan and Vala posed the general evaluation in Table 5. They gave the exact qubit value and numerical values in dimensions three and five. The target evaluation comes from a semidefinite derivation with a feasible matrix and a matching upper bound.",
-        "revision": "9ff39bed21fc567b08b15002268a9be4f923b7c8",
-        "sha256": "d26458168dcf264cdfbbae2d8a12d194bcce809a712d13e3bc57aa92afca6d4c"
+        "prior_credit": "Howard, Brennan and Vala posed the general evaluation in Table 5. They gave the exact qubit value and numerical values in dimensions three and five. The explicit proposed value in this entry comes from an unpublished calculation prepared for the import. A citable literature solution has not been established.",
+        "revision": "82ee7958e5ecab83593cd284f6d614b5d36346d7",
+        "sha256": "8dafd8bd1c5c6d30cf61d8b2d251df794fd78856915c191d2b6f2654554c4948"
       },
       "state": "preparing",
       "target_digest": "c299925e7721861d551c2b54c149e476be12ed526aeaa47206599a2aeff541b0"
