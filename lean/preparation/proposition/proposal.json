@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be any prime, including $d=2$.",
+      "id": "prime-dimensions",
+      "lean_fragment": "  ∀ (d : ℕ), ∀ [Fact (Nat.Prime d)],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertex set is $V_d=\\mathbb F_d^3$.",
+      "id": "vertex-set",
+      "lean_fragment": "    let Vertex := ZMod d × ZMod d × ZMod d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $b=-jk-a$ in $\\mathbb F_d$.",
+      "id": "bob-outcome",
+      "lean_fragment": "    let bobOutcome : Vertex → ZMod d := fun v => -(v.1 * v.2.1) - v.2.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(j,k,a)\\sim (j',k',a') \\quad\\Longleftrightarrow\\quad\n(j=j'\\ \\text{and }a\\ne a')\\ \\text{or }\\\n(k=k'\\ \\text{and }b\\ne b').\n$$",
+      "id": "adjacency",
+      "lean_fragment": "    let adjacent : Vertex → Vertex → Prop := fun u v =>\n      (u.1 = v.1 ∧ u.2.2 ≠ v.2.2) ∨\n        (u.2.1 = v.2.1 ∧ bobOutcome u ≠ bobOutcome v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "X=X^{\\mathsf T}\\succeq 0",
+      "id": "matrix-symmetry",
+      "lean_fragment": "        (∀ u v, X u v = X v u) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "X=X^{\\mathsf T}\\succeq 0",
+      "id": "positive-semidefiniteness",
+      "lean_fragment": "        (∀ z : Vertex → ℝ, 0 ≤ Finset.univ.sum (fun u =>\n          Finset.univ.sum (fun v => z u * X u v * z v))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{u\\in V_d}X_{uu}=1",
+      "id": "trace",
+      "lean_fragment": "        Finset.univ.sum (fun u => X u u) = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "X_{uv}=0\\ \\text{if }u\\sim v",
+      "id": "zero-on-edges",
+      "lean_fragment": "        (∀ u v, adjacent u v → X u v = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\max\\left\\{\\sum_{u,v\\in V_d} X_{uv} :",
+      "id": "objective",
+      "lean_fragment": "        t = Finset.univ.sum (fun u => Finset.univ.sum (fun v => X u v))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the Lovász theta number of the orthogonality graph $\\Gamma_{\\mathrm{CHSH}}(d)$ constructed by Howard, Brennan and Vala for every prime dimension $d$. The Lean target asks for the exact evaluation\n\n$$\\vartheta(\\Gamma_{\\mathrm{CHSH}}(d))=\\frac{d(d+\\sqrt d)}{2}.$$",
+      "id": "exact-greatest-value",
+      "lean_fragment": "    IsGreatest\n      {t : ℝ | ∃ X : Vertex → Vertex → ℝ,\n        (∀ u v, X u v = X v u) ∧\n        (∀ z : Vertex → ℝ, 0 ≤ Finset.univ.sum (fun u =>\n          Finset.univ.sum (fun v => z u * X u v * z v))) ∧\n        Finset.univ.sum (fun u => X u u) = 1 ∧\n        (∀ u v, adjacent u v → X u v = 0) ∧\n        t = Finset.univ.sum (fun u => Finset.univ.sum (fun v => X u v))}\n      ((d : ℝ) * ((d : ℝ) + Real.sqrt (d : ℝ)) / 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-82ee7958e5ecab83593cd284f6d614b5d36346d7",
+  "reading": {
+    "en": {
+      "contribution": "The target records a proposed exact value in every prime dimension. The value is half the dimension times the sum of the dimension and its square root. It requires an upper bound on every feasible real matrix and a feasible matrix that attains the bound.",
+      "credit": "Mark Howard, Eoin Brennan and Jiri Vala posed the general evaluation in the caption and theta column of Table Five. Their paper evaluates the qubit case and reports numerical values in dimensions three and five. The proposed expression comes from an unpublished calculation prepared for this import. The reviewed sources establish the status of the question at the cited version.",
+      "motivation": "The graph theta number gives the best value available through orthogonal representations of the generalized Bell orthogonality graph and choices of a state.",
+      "statement": "Determine the Lovász theta number of the orthogonality graph $\\Gamma_{\\mathrm{CHSH}}(d)$ constructed by Howard, Brennan and Vala for every prime dimension $d$. The Lean target asks for the exact evaluation\n\n$$\\vartheta(\\Gamma_{\\mathrm{CHSH}}(d))=\\frac{d(d+\\sqrt d)}{2}.$$\n\nThe parameter optimizes over orthogonal representations of the graph and their handles. In the equivalent semidefinite program below, the matrix $X$ ranges over all real matrices indexed by the vertices.",
+      "title": "Lovász theta number of the generalized CHSH orthogonality graphs"
+    },
+    "zh": {
+      "contribution": "目标给出每个素数维数下的候选精确值，即维数乘以维数与其平方根之和，再除以二。目标要求证明该值对所有可行实矩阵都是上界，并且有可行矩阵达到这个值。",
+      "credit": "Mark Howard、Eoin Brennan 和 Jiri Vala 在表五的表注和相应栏目提出一般求值问题。他们给出了二能级情形的精确值，以及三维和五维的数值近似。所录候选闭式来自导入期间的未发表计算。文献证据以所引版本记录的提问状态为准。",
+      "motivation": "这个洛瓦兹数刻画广义贝尔正交图在选择正交表示与量子态时可以达到的最优值。",
+      "statement": "对每个素数维数 $d$，确定 Howard、Brennan 和 Vala 所构造的正交图 $\\Gamma_{\\mathrm{CHSH}}(d)$ 的 Lovász theta 数。Lean 目标要求证明下列精确取值。\n\n$$\\vartheta(\\Gamma_{\\mathrm{CHSH}}(d))=\\frac{d(d+\\sqrt d)}{2}.$$\n\n这个图参数允许优化正交表示及其手柄向量。下列等价半定规划中的矩阵 $X$ 遍历以顶点为指标的全部实矩阵。",
+      "title": "广义 CHSH 正交图的 Lovász theta 数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-042209-E010-LovaszThetaNumberOfGeneralizedClauserHorneShimonyHoltGraphs",
+  "review_scope": {
+    "boundary_cases": "Dimension two uses the eight-projector qubit graph and recovers the paper’s exact value. Dimensions three and five agree with the published approximations. The assertion also covers dimension seven and all larger primes.",
+    "correspondence": {
+      "conclusion": "The greatest feasible objective is the dimension times the sum of the dimension and its square root, divided by two. The target requires both the upper bound and attainment.",
+      "correspondence": "Lean assigns the second outcome in the prime residue field, uses the two local conflict tests for adjacency, and expresses the matrix program by quantifying over finite vertex indices and all real test vectors.",
+      "definitions": "Vertices label selected rank-one product outcomes by the two settings and the first outcome. Orthogonality gives the local outcome conflict relation. The graph theta number uses the real symmetric matrix program.",
+      "hypotheses": "The dimension is any prime. Feasible matrices are real, symmetric and positive semidefinite. They have unit trace and zero entries on orthogonality edges.",
+      "reviewer": "site-review-iGZRx8GJ0XuNli9cepj4XI72rQdUSBIcEfZDY2IP0ig",
+      "scope": "This is the theta column for the specific Table Five graph family and includes the seven-dimensional instance. The source assigns the independence number, fixed-projector eigenvalue, and induced subgraphs to their own columns.",
+      "source_statement": "The caption and the general-dimension theta column of Table Five ask for the exact graph parameter. Section Three point Two constructs the graph in the qubit case and in odd prime dimensions."
+    },
+    "dependencies": "The source graph comes from the product projector decomposition and the local overlap rule. The fixed Trureturing regularity development confirms the labeling and adjacency. Lean encodes the matrix optimum using Mathlib finite sums, real square roots and greatest elements.",
+    "domains": "The dimension is a prime natural number. Settings and outcomes lie in the associated finite field. Matrix entries, test vectors and objective values are real.",
+    "nonvacuity": "The graph has positive finite order. The identity matrix divided by the number of vertices is feasible and yields objective one. The specified maximum still requires an attaining witness.",
+    "preparer": "site-publication-82ee7958e5ecab83593cd284f6d614b5d36346d7",
+    "reviewer": "site-review-iGZRx8GJ0XuNli9cepj4XI72rQdUSBIcEfZDY2IP0ig",
+    "source_sha256": "8dafd8bd1c5c6d30cf61d8b2d251df794fd78856915c191d2b6f2654554c4948",
+    "target_digest": "c299925e7721861d551c2b54c149e476be12ed526aeaa47206599a2aeff541b0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mark Howard",
+      "Eoin Brennan",
+      "Jiri Vala"
+    ],
+    "locator": "Page 18, the caption of Table 5 and the Lovász theta column in the general dimension row. The graph is defined in Section 3.2, pages 15–17. The theta convention is given in Section 2.2, pages 8–9.",
+    "path": "README.md",
+    "prior_credit": "Howard, Brennan and Vala posed the general evaluation in Table 5. They gave the exact qubit value and numerical values in dimensions three and five. The explicit proposed value in this entry comes from an unpublished calculation prepared for the import. A citable literature solution has not been established.",
+    "revision": "82ee7958e5ecab83593cd284f6d614b5d36346d7",
+    "sha256": "8dafd8bd1c5c6d30cf61d8b2d251df794fd78856915c191d2b6f2654554c4948"
+  },
+  "source_digest": "8dafd8bd1c5c6d30cf61d8b2d251df794fd78856915c191d2b6f2654554c4948",
+  "sources": {
+    "README.md": {
+      "sha256": "8dafd8bd1c5c6d30cf61d8b2d251df794fd78856915c191d2b6f2654554c4948"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), ∀ [Fact (Nat.Prime d)],\n    let Vertex := ZMod d × ZMod d × ZMod d\n    let bobOutcome : Vertex → ZMod d := fun v => -(v.1 * v.2.1) - v.2.2\n    let adjacent : Vertex → Vertex → Prop := fun u v =>\n      (u.1 = v.1 ∧ u.2.2 ≠ v.2.2) ∨\n        (u.2.1 = v.2.1 ∧ bobOutcome u ≠ bobOutcome v)\n    IsGreatest\n      {t : ℝ | ∃ X : Vertex → Vertex → ℝ,\n        (∀ u v, X u v = X v u) ∧\n        (∀ z : Vertex → ℝ, 0 ≤ Finset.univ.sum (fun u =>\n          Finset.univ.sum (fun v => z u * X u v * z v))) ∧\n        Finset.univ.sum (fun u => X u u) = 1 ∧\n        (∀ u v, adjacent u v → X u v = 0) ∧\n        t = Finset.univ.sum (fun u => Finset.univ.sum (fun v => X u v))}\n      ((d : ℝ) * ((d : ℝ) + Real.sqrt (d : ℝ)) / 2)\n",
+    "state": "preparing",
+    "target_digest": "c299925e7721861d551c2b54c149e476be12ed526aeaa47206599a2aeff541b0"
+  },
+  "target_id": "proposition"
+}

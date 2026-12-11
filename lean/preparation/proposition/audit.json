@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest allowed dimension is two, where the Pauli projector construction is the one in equation sixty-one.",
+      "clause": "prime-dimensions",
+      "conclusion": "For each such d the requirement is the stated greatest value of that dimension’s graph program.",
+      "definitions": "The natural number d is the common dimension of the two local systems and the order of the residue field.",
+      "dependencies": "Natural number primality supplies the field interpretation of ZMod and the finite vertex sums in the target.",
+      "hypotheses": "The primality instance is the only dimension hypothesis and gives a prime field for the event labels.",
+      "nonvacuity": "The prime range contains two and every odd prime, and each such dimension has a nonempty finite vertex set.",
+      "quantifiers": "The theorem takes an arbitrary natural dimension with a primality instance, so its scope is exactly all prime dimensions.",
+      "scope_and_credit": "Section Three point Two supplies the qubit and odd-prime cases. Table Five poses the evaluation in general dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For dimension two this gives eight vertices, the number of projectors in Figure Two and equation sixty-one.",
+      "clause": "vertex-set",
+      "conclusion": "There is one vertex for each triple. The second outcome is fixed by the event constraint for that triple.",
+      "definitions": "Lean’s nested product stores the first setting, the second setting and Alice’s outcome in that order.",
+      "dependencies": "The product projector decomposition and injectivity of the fixed projector labeling identify the triples with distinct paper vertices.",
+      "hypotheses": "Primality identifies the residue ring modulo d with the field of order d. A fourth free label is unnecessary.",
+      "nonvacuity": "The all-zero triple is a vertex in every allowed dimension. The field has d elements, giving the stated cube cardinality.",
+      "quantifiers": "Each setting and Alice’s outcome ranges independently over the full field once a prime dimension is fixed.",
+      "scope_and_credit": "The construction belongs to Section Three point Two. The fixed Trureturing evidence supplies graph labels and regularity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In characteristic two this yields equal outcomes in the first three setting pairs and unequal outcomes when both settings are one.",
+      "clause": "bob-outcome",
+      "conclusion": "Subtraction in the prime field gives precisely the displayed second outcome for each triple.",
+      "definitions": "The first two projections of a triple extract its settings, and the third extracts the outcome subtracted in Lean.",
+      "dependencies": "Equation eight splits the joint outcome into local outcomes. Equations sixty-six through seventy-one supply the CHSH phase.",
+      "hypotheses": "The tensor-product outcome condition for the selected CHSH events is that the sum of the outcomes equals the negative product of settings.",
+      "nonvacuity": "A solution exists for every pair of settings and every Alice outcome because the equation has coefficient one on the Bob outcome.",
+      "quantifiers": "The outcome assignment is a function on every vertex, so it applies to the primed and unprimed vertices.",
+      "scope_and_credit": "This outcome convention belongs to the projector construction used for the graph in Table Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex has no edge to itself, as both outcome inequalities fail. Swapping the vertices preserves each conflict test.",
+      "clause": "adjacency",
+      "conclusion": "The two implications give the exact adjacency relation of the rank-one product projectors under their vertex labels.",
+      "definitions": "The two disjuncts encode exactly a shared local setting and a difference between that party’s local outcomes.",
+      "dependencies": "Product orthogonality is the local disjunction in equations thirty-nine and forty. The fixed declaration checks the relation for the specific CHSH measurements.",
+      "hypotheses": "Same-setting outcome projectors are orthogonal for different outcomes. Bases for different settings on one side have nonzero overlaps.",
+      "nonvacuity": "Fix the first setting and vary its outcome between zero and one to obtain an edge in every allowed dimension.",
+      "quantifiers": "Both predicates range over arbitrary ordered pairs of vertices in the same prime dimension.",
+      "scope_and_credit": "The target selects the projector graph of Table Five. Section Three point Three also discusses a distinct six-vertex qubit representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the diagonal the condition is automatic. Off-diagonal pairs are constrained in both orientations.",
+      "clause": "matrix-symmetry",
+      "conclusion": "The entrywise equality is the symmetry half of the frozen manuscript condition.",
+      "definitions": "Equality of entries with exchanged indices is the componentwise form of equality to the transpose.",
+      "dependencies": "The transpose of a matrix indexed by vertices swaps the two vertex arguments. The matrix entries are real.",
+      "hypotheses": "Symmetry is a feasibility constraint in the chosen real positive semidefinite matrix formulation.",
+      "nonvacuity": "A diagonal real matrix is symmetric, and identity scaled to trace one satisfies the full feasibility conditions.",
+      "quantifiers": "The equality of entries holds for every ordered pair of vertices of each candidate real matrix.",
+      "scope_and_credit": "Section Two point Two uses the graph theta convention obtained by optimizing projectors and the state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector gives equality. Singular positive semidefinite matrices remain feasible when the other constraints hold.",
+      "clause": "positive-semidefiniteness",
+      "conclusion": "Lean’s universal nonnegativity condition implements the positive semidefinite inequality in the manuscript.",
+      "definitions": "The nested sum is the quadratic form obtained by multiplying the two vector coordinates with the corresponding matrix entry.",
+      "dependencies": "Finite vertex indexing makes the quadratic form a pair of finite sums. Symmetry is checked by the preceding conjunct.",
+      "hypotheses": "Positive semidefiniteness requires that the quadratic form be nonnegative on all such functions, together with symmetry.",
+      "nonvacuity": "For the scaled identity the quadratic form is a sum of squares divided by the positive number of vertices.",
+      "quantifiers": "Each feasible matrix is tested against every real-valued function on the finite vertex set.",
+      "scope_and_credit": "The matrix condition encodes the graph theta convention used in Table Five and Section Two point Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the qubit case the sum contains eight diagonal terms. The same normalization is imposed in every dimension.",
+      "clause": "trace",
+      "conclusion": "Lean imposes equality to one on the full diagonal sum with real-valued entries.",
+      "definitions": "The two indices of the matrix entry agree in every summand, which is the trace definition.",
+      "dependencies": "The finite product of three prime fields has the cardinality needed for the normalized-identity witness.",
+      "hypotheses": "The trace is normalized to one as part of feasibility for the graph program.",
+      "nonvacuity": "The number of vertices is positive, so dividing the identity matrix by that number meets the normalization.",
+      "quantifiers": "The diagonal sum includes each vertex exactly once for every candidate matrix and each prime dimension.",
+      "scope_and_credit": "The trace constraint belongs to the real matrix formulation of the graph parameter identified in Section Two point Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The adjacency relation is irreflexive, so the edge condition leaves the diagonal available for trace normalization.",
+      "clause": "zero-on-edges",
+      "conclusion": "The implication from adjacency to a zero entry matches the manuscript and permits zero entries away from edges.",
+      "definitions": "The edge relation is the local outcome conflict relation defined by the two earlier disjuncts.",
+      "dependencies": "Adjacency is symmetric and irreflexive by the same-setting different-outcome rules, consistent with the matrix symmetry conjunct.",
+      "hypotheses": "An entry is required to vanish whenever the corresponding vertices share an edge in the projector graph.",
+      "nonvacuity": "The normalized identity vanishes on all distinct pairs, which covers every edge.",
+      "quantifiers": "The vanishing condition holds on every ordered pair of adjacent vertices for each feasible matrix.",
+      "scope_and_credit": "The restriction uses orthogonality edges of the graph in Table Five and therefore selects the stated theta convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each off-diagonal entry and its transpose are distinct indexed terms. The diagonal contributes one by the trace constraint.",
+      "clause": "objective",
+      "conclusion": "The equality in Lean assigns the entire entry sum as the value being maximized in the manuscript.",
+      "definitions": "The double sum ranges over all ordered pairs, including the diagonal, with each ordered matrix entry counted once.",
+      "dependencies": "The feasible set is defined by symmetry, positive semidefiniteness, unit trace and vanishing on edges.",
+      "hypotheses": "A real number belongs to the objective set exactly when a witness matrix is feasible and produces that number.",
+      "nonvacuity": "A normalized identity matrix is feasible and gives an objective value of one.",
+      "quantifiers": "The objective ranges over the matrices satisfying all four feasibility conditions for each fixed prime dimension.",
+      "scope_and_credit": "The objective expresses the graph theta evaluation in the caption of Table Five, which permits optimizing the graph representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Substitution of two gives two plus the square root of two, as in the paper. Substitution of seven covers the separately identified case.",
+      "clause": "exact-greatest-value",
+      "conclusion": "The proposed value in Lean multiplies d by the sum of d and its real square root and divides the product by two.",
+      "definitions": "IsGreatest requires membership of the proposed real value in the objective set and an upper bound on every member.",
+      "dependencies": "The bound and attaining witness refer to the same graph program, to the same dimension, and to the real square root.",
+      "hypotheses": "The set uses the real symmetric positive semidefinite graph constraints with trace one and vanishing edge entries.",
+      "nonvacuity": "A scaled identity supplies feasibility. Membership at the proposed value is the stronger existence obligation in the target.",
+      "quantifiers": "For every prime dimension, the upper bound is universal over feasible real matrices and attainment is existential within that dimension.",
+      "scope_and_credit": "Howard, Brennan and Vala asked for the general value. The closed form is the import’s proposed value from an unpublished calculation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fafa256577b785be878f0fd76760f105dd11171fccfc3281d93f44a3e60ef0fd",
+  "repository": "lean4human/L4H-20261211-042209-E010-LovaszThetaNumberOfGeneralizedClauserHorneShimonyHoltGraphs",
+  "reviewer_operation": "site-review-iGZRx8GJ0XuNli9cepj4XI72rQdUSBIcEfZDY2IP0ig",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Table Five leaves the general theta value open and identifies the seven-dimensional case. The frozen manuscript and target cover the full graph family in Section Three point Two. The clauses account for the prime quantifier, all vertex and adjacency data, every feasibility constraint, the objective, the exact value, its upper bound and its attainment. The paper supplies the question and the graph convention. The unpublished calculation supplies the proposed expression.",
+  "source_digest": "8dafd8bd1c5c6d30cf61d8b2d251df794fd78856915c191d2b6f2654554c4948",
+  "target_id": "proposition"
+}
