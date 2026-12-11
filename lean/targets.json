@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-042209-E010-LovaszThetaNumberOfGeneralizedClauserHorneShimonyHoltGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the Lovász theta number of the orthogonality graph $\\Gamma_{\\mathrm{CHSH}}(d)$ constructed by Howard, Brennan and Vala for every prime dimension $d$. The Lean target asks for the exact evaluation\n\n$$\\vartheta(\\Gamma_{\\mathrm{CHSH}}(d))=\\frac{d(d+\\sqrt d)}{2}.$$\n\nThe parameter optimizes over orthogonal representations of the graph and their handles. In the equivalent semidefinite program below, the matrix $X$ ranges over all real matrices indexed by the vertices.",
+          "title": "Lovász theta number of the generalized CHSH orthogonality graphs",
+          "value": "An exact formula in every prime dimension gives the graph-theoretic optimum over orthogonal representations of the specific Bell orthogonality graph."
+        },
+        "zh": {
+          "statement": "对每个素数维数 $d$，确定 Howard、Brennan 和 Vala 所构造的正交图 $\\Gamma_{\\mathrm{CHSH}}(d)$ 的 Lovász theta 数。Lean 目标要求证明下列精确取值。\n\n$$\\vartheta(\\Gamma_{\\mathrm{CHSH}}(d))=\\frac{d(d+\\sqrt d)}{2}.$$\n\n这个图参数允许优化正交表示及其手柄向量。下列等价半定规划中的矩阵 $X$ 遍历以顶点为指标的全部实矩阵。",
+          "title": "广义 CHSH 正交图的 Lovász theta 数",
+          "value": "在每个素数维数给出精确公式，从而确定这一具体 Bell 正交图在所有正交表示下可达到的最优值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mark Howard",
+          "Eoin Brennan",
+          "Jiri Vala"
+        ],
+        "locator": "Page 18, the caption of Table 5 and the Lovász theta column in the general dimension row. The graph is defined in Section 3.2, pages 15–17. The theta convention is given in Section 2.2, pages 8–9.",
+        "path": "README.md",
+        "prior_credit": "Howard, Brennan and Vala posed the general evaluation in Table 5. They gave the exact qubit value and numerical values in dimensions three and five. The target evaluation comes from a semidefinite derivation with a feasible matrix and a matching upper bound.",
+        "revision": "9ff39bed21fc567b08b15002268a9be4f923b7c8",
+        "sha256": "d26458168dcf264cdfbbae2d8a12d194bcce809a712d13e3bc57aa92afca6d4c"
+      },
+      "state": "preparing",
+      "target_digest": "c299925e7721861d551c2b54c149e476be12ed526aeaa47206599a2aeff541b0"
+    }
+  }
 }
