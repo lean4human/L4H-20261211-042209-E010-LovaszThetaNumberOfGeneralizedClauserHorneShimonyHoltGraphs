@@ -38,3 +38,21 @@ The portal freezes the statement below and registers the exact [Lean target](../
     X=X^{\mathsf T}\succeq 0,\ \sum_{u\in V_d}X_{uu}=1,\
     X_{uv}=0\ \text{if }u\sim v\right\}.
     $$
+
+## Source attribution
+
+Authors: Mark Howard, Eoin Brennan, Jiri Vala
+
+Location: Page 18, the caption of Table 5 and the Lovász theta column in the general dimension row. The graph is defined in Section 3.2, pages 15–17. The theta convention is given in Section 2.2, pages 8–9.
+
+Howard, Brennan and Vala posed the general evaluation in Table 5. They gave the exact qubit value and numerical values in dimensions three and five. The explicit proposed value in this entry comes from an unpublished calculation prepared for the import. A citable literature solution has not been established.
+
+Previous manuscript commit: `9ff39bed21fc567b08b15002268a9be4f923b7c8`
+
+## 中文题面
+
+对每个素数维数 $d$，确定 Howard、Brennan 和 Vala 所构造的正交图 $\Gamma_{\mathrm{CHSH}}(d)$ 的 Lovász theta 数。Lean 目标要求证明下列精确取值。
+
+$$\vartheta(\Gamma_{\mathrm{CHSH}}(d))=\frac{d(d+\sqrt d)}{2}.$$
+
+这个图参数允许优化正交表示及其手柄向量。下列等价半定规划中的矩阵 $X$ 遍历以顶点为指标的全部实矩阵。
