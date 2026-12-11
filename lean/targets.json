@@ -24,6 +24,30 @@
           "value": "在每个素数维数给出精确公式，从而确定这一具体 Bell 正交图在所有正交表示下可达到的最优值。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two uses the eight-projector qubit graph and recovers the paper’s exact value. Dimensions three and five agree with the published approximations. The assertion also covers dimension seven and all larger primes.",
+        "correspondence": {
+          "conclusion": "The greatest feasible objective is the dimension times the sum of the dimension and its square root, divided by two. The target requires both the upper bound and attainment.",
+          "correspondence": "Lean assigns the second outcome in the prime residue field, uses the two local conflict tests for adjacency, and expresses the matrix program by quantifying over finite vertex indices and all real test vectors.",
+          "definitions": "Vertices label selected rank-one product outcomes by the two settings and the first outcome. Orthogonality gives the local outcome conflict relation. The graph theta number uses the real symmetric matrix program.",
+          "hypotheses": "The dimension is any prime. Feasible matrices are real, symmetric and positive semidefinite. They have unit trace and zero entries on orthogonality edges.",
+          "reviewer": "site-review-iGZRx8GJ0XuNli9cepj4XI72rQdUSBIcEfZDY2IP0ig",
+          "scope": "This is the theta column for the specific Table Five graph family and includes the seven-dimensional instance. The source assigns the independence number, fixed-projector eigenvalue, and induced subgraphs to their own columns.",
+          "source_statement": "The caption and the general-dimension theta column of Table Five ask for the exact graph parameter. Section Three point Two constructs the graph in the qubit case and in odd prime dimensions."
+        },
+        "dependencies": "The source graph comes from the product projector decomposition and the local overlap rule. The fixed Trureturing regularity development confirms the labeling and adjacency. Lean encodes the matrix optimum using Mathlib finite sums, real square roots and greatest elements.",
+        "domains": "The dimension is a prime natural number. Settings and outcomes lie in the associated finite field. Matrix entries, test vectors and objective values are real.",
+        "evidence": {
+          "audit_sha256": "54e6c37a3a665bab95785d814b6ceb22167b64090b92d8a12637cfc534054596",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fafa256577b785be878f0fd76760f105dd11171fccfc3281d93f44a3e60ef0fd"
+        },
+        "nonvacuity": "The graph has positive finite order. The identity matrix divided by the number of vertices is feasible and yields objective one. The specified maximum still requires an attaining witness.",
+        "preparer": "site-publication-82ee7958e5ecab83593cd284f6d614b5d36346d7",
+        "reviewer": "site-review-iGZRx8GJ0XuNli9cepj4XI72rQdUSBIcEfZDY2IP0ig",
+        "source_sha256": "8dafd8bd1c5c6d30cf61d8b2d251df794fd78856915c191d2b6f2654554c4948",
+        "target_digest": "c299925e7721861d551c2b54c149e476be12ed526aeaa47206599a2aeff541b0"
+      },
       "source": {
         "authors": [
           "Mark Howard",
@@ -36,7 +60,7 @@
         "revision": "82ee7958e5ecab83593cd284f6d614b5d36346d7",
         "sha256": "8dafd8bd1c5c6d30cf61d8b2d251df794fd78856915c191d2b6f2654554c4948"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c299925e7721861d551c2b54c149e476be12ed526aeaa47206599a2aeff541b0"
     }
   }
